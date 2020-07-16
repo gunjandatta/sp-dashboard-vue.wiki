@@ -55,7 +55,6 @@ interface IItem {
 export default new Vuex.Store({
     // Application State
     state: {
-        datatable: null,
         displayFormUrl: null,
         editFormUrl: null,
         newFormUrl: null,
