@@ -66,11 +66,6 @@ export default new Vuex.Store({
 
     // Synchronous Methods
     mutations: {
-        setDatatable(state, dt) {
-            // Update the datatable
-            state.datatable = dt;
-        },
-
         setItems(state, items) {
             // Update the items
             state.items = items;
