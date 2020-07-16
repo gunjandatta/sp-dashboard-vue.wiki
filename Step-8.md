@@ -1,8 +1,8 @@
 ### [[Previous Step|Step 7]]
 
-### Navigation
+# Navigation
 
-#### Template (./src/components/navigation.vue)
+### Template (./src/components/navigation.vue)
 
 ```vue
 <template>
@@ -17,7 +17,7 @@
 <script src="./navigation.ts"></script>
 ```
 
-#### Source Code (./src/components/navigation.ts)
+### Source Code (./src/components/navigation.ts)
 
 - Search Box
   - We will use the change and search events to update the search text in the store.

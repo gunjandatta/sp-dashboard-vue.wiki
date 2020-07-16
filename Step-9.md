@@ -1,8 +1,8 @@
 ### [[Previous Step|Step 8]]
 
-### Filter
+# Filter
 
-#### Template (./src/components/filter.vue)
+### Template (./src/components/filter.vue)
 
 ```vue
 <template>
@@ -22,7 +22,7 @@
 <script src="./filter.ts"></script>
 ```
 
-#### Source Code (./src/components/filter.ts)
+### Source Code (./src/components/filter.ts)
 
 - Filter Text
   - We will define a computed property for the filter text to reference the value from the store

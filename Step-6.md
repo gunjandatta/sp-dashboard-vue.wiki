@@ -1,6 +1,7 @@
 ### [[Previous Step|Step 5]]
 
 # Router
+
 This application will display a dashboard and an item form. We will configure these views with Vue components.
 
 ## Views

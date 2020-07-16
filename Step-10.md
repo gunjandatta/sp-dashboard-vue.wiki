@@ -2,7 +2,7 @@
 
 # DataTable
 
-#### Reference DataTables.net (./src/index.ts)
+### Reference DataTables.net (./src/index.ts)
 
 The datatables.net library will need to be added to the main source file, in order to include it in the application bundle.
 
@@ -75,7 +75,7 @@ new Vue({
 </style>
 ```
 
-#### Source Code (./src/components/table.ts)
+### Source Code (./src/components/table.ts)
 
 - Computed Properties
   - We will create computed properties for values that reference the store
