@@ -71,7 +71,7 @@ Before we can compile the solution, we must run `npm link typescript` to referen
 
 Run the `npm run serve` command to start the dev server. A browser should open up and load the default page, displaying the header/main/footer text.
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/blob/master/images/devServer.png|alt=dev server]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/devServer.png|alt=dev server]]
 
 
 ### [[Next Step|Step 6]]

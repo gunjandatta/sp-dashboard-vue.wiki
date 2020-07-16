@@ -12,7 +12,7 @@ npm init --y
 
 #### Example
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/blob/master/images/createProject.png|alt=create project]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/createProject.png|alt=create project]]
 
 ### Download Libraries
 
@@ -35,7 +35,7 @@ npm i --save datatables.net datatables.net-bs4 jquery gd-sprest-bs gd-sprest-bs-
 _The 'i' is for "install"_
 _The '--save' will update the package.json file's "dependencies" property._
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/blob/master/images/installLibs.png|alt=install libs]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/installLibs.png|alt=install libs]]
 
 #### Required for Packaging Solution
 
@@ -70,6 +70,6 @@ As an option, you can bundle CSS or SASS. We will use plugins to pass the files 
 npm i --save-dev style-loader css-loader sass-loader node-sass
 ```
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/blob/master/images/installDevLibs.png|alt=install dev libs]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/installDevLibs.png|alt=install dev libs]]
 
 ### [[Next Step|Step 2]]
