@@ -26,7 +26,7 @@ new Vue({
 });
 ```
 
-#### Template (./src/components/table.vue)
+### Template (./src/components/table.vue)
 
 - No Data
     - We will render a progress bar until data exists
