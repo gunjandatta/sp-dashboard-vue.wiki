@@ -15,10 +15,12 @@ This demo will give a step-by-step tutorial of creating a basic dashboard soluti
 - [[Configure Project|Step 2]]
 - [[SharePoint Assets|Step 3]]
 - [[Dev Environment|Step 4]]
-- Code Project
-  - [[Router|Step 5]]
-  - [[Store|Step 6]]
+- [[Router|Step 5]]
+- [[Store|Step 6]]
+- Dashboard View
   - [[Navigation|Step 7]]
   - [[Filter|Step 8]]
   - [[Table|Step 9]]
-- [[Demo|Step 10]]
+- Item Form View
+  - [[Form|Step 10]]
+- [[Demo|Step 11]]
