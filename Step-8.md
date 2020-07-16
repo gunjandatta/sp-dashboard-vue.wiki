@@ -20,6 +20,13 @@ The list component will render a bootstrap table, based on the selected view.
 
 #### Source Code (./src/components/navigation.ts)
 
+- Search Box
+  - We will use the change and search events to update the search text in the store.
+- Items
+  - New Item - Will redirect to the item view
+  - The rest are dummy links for this example
+  - The help menu will have a code example for display a form in a modal dialog
+
 ```ts
 import { Components, Helper } from "gd-sprest-bs";
 import { Navbar } from "gd-sprest-bs-vue";
