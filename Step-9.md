@@ -1,29 +1,67 @@
 ### [[Previous Step|Step 8]]
 
-# Filter
+### Filter
+
+#### Template (./src/components/filter.vue)
+
+```vue
+<template>
+  <div class="card">
+    <div class="card-body">
+      <CheckboxGroup
+        :isInline="true"
+        :items="items"
+        :type="checkboxType"
+        :onChange="onChange"
+        :value="filterText"
+      />
+    </div>
+  </div>
+</template>
+
+<script src="./filter.ts"></script>
+```
+
+#### Source Code (./src/components/filter.ts)
+
+- Filter Text
+  - We will define a computed property for the filter text to reference the value from the store
+  - An onChange method will be defined to update the filterText property in the store
 
 ```ts
-import { Helper, SPTypes } from "gd-sprest";
-import Cfg from "./strings";
+import Vue from "vue";
+import { Components } from "gd-sprest-bs";
+import { CheckboxGroup, Navbar } from "gd-sprest-bs-vue";
 
-/**
- * Configuration
- */
-export const Configuration = {
-    // Register the library w/ SP SOD (SharePoint Script-on-Demand)
-    CoreLib: Helper.SPConfig({
-        CustomActionCfg: {
-            Web: [{
-                Name: "vue-app-lib",
-                Title: "VueJS Demo App Library",
-                Description: "Registers the demo VueJS app library with SP.SOD.",
-                Location: "ScriptLink",
-                Sequence: 10000,
-                ScriptBlock: "SP.SOD.registerSod('vue-demo-app', '/sites/demo/vuejs/vue-demo-app.js');"
-            }]
+export default Vue.extend({
+    components: { CheckboxGroup, Navbar },
+    computed: {
+        filterText() { return this.$store.state.filterText; }
+    },
+    data() {
+        return {
+            checkboxType: Components.CheckboxGroupTypes.Switch,
+            items: [
+                { label: "Draft" },
+                { label: "Submitted" },
+                { label: "Rejected" },
+                { label: "Pending Approval" },
+                { label: "Approved" },
+                { label: "Archived" }
+            ]
         }
-    }),
-
+    },
+    methods: {
+        onChange(item: Components.ICheckboxGroupItem) {
+            // Update the filter text
+            this.$store.commit("setFilter", item ? item.label : "");
+        }
+    }
+});
 ```
+
+### Dev Server
+
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/filter.png|alt=filter]]
 
 ### [[Next Step|Step 10]]

@@ -1,7 +1,6 @@
 ### [[Previous Step|Step 7]]
 
 ### Navigation
-The list component will render a bootstrap table, based on the selected view.
 
 #### Template (./src/components/navigation.vue)
 

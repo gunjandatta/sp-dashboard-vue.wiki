@@ -2,8 +2,178 @@
 
 # DataTable
 
-```vue
+#### Reference DataTables.net (./src/index.ts)
 
+The datatables.net library will need to be added to the main source file, in order to include it in the application bundle.
+
+```ts
+import Vue from "vue";
+import App from "./app.vue";
+import router from "./router";
+import store from "./store";
+
+// DataTables.net
+import "jquery";
+import "datatables.net";
+import "datatables.net-bs4";
+
+// Render the app
+new Vue({
+    router,
+    store,
+    el: "#sp-dashboard-vue",
+    render: h => h(App)
+});
 ```
+
+#### Template (./src/components/table.vue)
+
+- No Data
+    - We will render a progress bar until data exists
+    - You won't see this in the dev environment, but will in SharePoint
+- Data Exists
+    - We will render the table if data exists
+- Styling
+    - We will add some styling to hide the datatables.net search box and push the pagination to the right
+
+```vue
+<template>
+  <div>
+    <Progress
+      v-if="rows == null"
+      :min="0"
+      :max="100"
+      :size="100"
+      :is-animated="true"
+      :is-striped="true"
+    />
+    <Table
+      v-if="rows != null"
+      class-name="d-none"
+      :assign-to="onRenderTable"
+      :columns="columns"
+      :rows="rows"
+    />
+  </div>
+</template>
+
+<script src="./table.ts"></script>
+
+<style>
+/** Hide the datatable search box */
+.dataTables_filter {
+  display: none;
+}
+
+/** Push the pagination to the right */
+.dataTables_wrapper .row > .col:last-child {
+  direction: rtl;
+}
+.dataTables_wrapper .pagination {
+  padding-right: 0;
+}
+</style>
+```
+
+#### Source Code (./src/components/table.ts)
+
+- Computed Properties
+  - We will create computed properties for values that reference the store
+- Watched Properties
+  - The searchText property will be watched, in order to apply it to the datatable
+- Events
+
+```ts
+import * as $ from "jquery";
+import Vue from "vue";
+import { Components, IconTypes, Types } from "gd-sprest-bs";
+import { Progress, Table } from "gd-sprest-bs-vue";
+import { Views } from "../router";
+
+export default Vue.extend({
+    components: { Progress, Table },
+    computed: {
+        items() { return this.$store.state.items; },
+        rows() { return this.$store.getters.getRows; },
+        searchText() { return this.$store.state.searchText; }
+    },
+    watch: {
+        // Search the table
+        searchText() { this.datatable.search(this.$store.state.searchText).draw(); }
+    },
+    methods: {
+        // Applies the datatables.net plugin
+        onRenderTable(table: Components.ITable) {
+            // Save a reference to the table
+            this.table = table;
+
+            // Render the datatable if items exist
+            if (this.rows.length > 0) {
+                // You must initialize the datatable in a different thread
+                setTimeout.apply(null, [() => {
+                    // Render the datatable
+                    this.$store.commit("setDatatable", $(table.el).DataTable({
+                        dom: '<"row justify-content-between"<"col-sm-12"tr>"<"col"l><"col"f><"col"p>>'
+                    }));
+
+                    // See if a search result exist
+                    if (this.$store.state.searchText) {
+                        // Search the table
+                        this.datatable.search(this.$store.state.searchText).draw();
+                    }
+
+                    // Show the table
+                    table.el.classList.remove("d-none");
+                }, 100]);
+            }
+        }
+    },
+    data() {
+        return {
+            datatable: null,
+            table: null,
+            columns: [
+                {
+                    name: "",
+                    title: "",
+                    onRenderCell: (el, column, item: Types.SP.ListItem) => {
+                        // Render a button
+                        Components.Button({
+                            el,
+                            iconType: IconTypes.PencilSquare,
+                            type: Components.ButtonTypes.Secondary,
+                            onClick: () => {
+                                Views.Item(item.Id);
+                            }
+                        });
+                    }
+                },
+                {
+                    name: "Title",
+                    title: "Title"
+                },
+                {
+                    name: "ItemType",
+                    title: "Item Type"
+                },
+                {
+                    name: "Status",
+                    title: "Status"
+                }
+            ]
+        }
+    },
+    mounted() {
+        // Get the items
+        this.$store.dispatch("loadItems");
+    }
+})
+```
+
+### Dev Server
+
+Since we are still in the local dev environment, the "dummy" data will be displayed.
+
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/table.png|alt=table]]
 
 ### [[Next Step|Step 11]]
