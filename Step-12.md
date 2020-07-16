@@ -5,14 +5,14 @@
 ### Build the Solution
 Run `npm run build` to build the `vue-demo-app.js` output file.
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/build-solution.png|alt=build solution]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/buildSolution.png|alt=build solution]]
+
+_The size of the dev build will be MUCH larger then the production build. The minified bundle size is ~1.79MB._
 
 ### Copy the Assets
 Access the SharePoint site, based on our configuration we will go to the `/sites/dev` site collection. Access the `Site Assets` library, and create a `sp-dashboard-vue` folder. Copy the files to this folder.
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/copy-assets.png|alt=copy assets]]
-
-_Note - The size of the dev build will be MUCH larger then the production build. The minified version is ~1.79MB._
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/copyAssets.png|alt=copy assets]]
 
 ### Create the Dashboard Page
 Access the "Pages" library and add a new "Web Part Page". Store it in the "Site Assets" library, and use the "Move To" function to place it under the sp-dashboard-vue folder. We will need this added prior to installing the solution.
@@ -26,42 +26,31 @@ Press `F-12` to access the browser's developer tools, and access the `Console` t
 2. `SPDashboard.Configuration.install();`
 3. `SPDashboard.Configuration.addToPage("/sites/dev/siteassets/sp-dashboard-vue/dashboard.aspx");`
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/install.png|alt=install]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/installSolution.png|alt=install]]
 
 ### Demo
+Refreshing the page will display a blank table
+
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/dashboardNoData.png|alt=dashboard no data]]
 
 #### Create an Item
-Type in `VueDemo.RibbonLink.install()` to install the ribbon link.
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/ribbon-link-install.png|alt=ribbon link install]]
+Click the "New Item" button to display the "Item View"
 
-Refresh the page and you will see the ribbon link in the top bar.
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/createItem.png|alt=create item]]
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/ribbon-link.png|alt=ribbon link]]
+After saving the item, the dashboard will be displayed with the new item that was created
 
-Clicking on the ribbon link will display the app in a modal dialog.
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/dashboard.png|alt=dashboard]]
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/ribbon-link-dialog.png|alt=ribbon link dialog]]
+_If the form doesn't redirect, click the button to go back to the dashboard. This was done for dev purposes, and should not be used in production._
 
-#### View Dashboard
-Type in `VueJSDemo.Configuration.WebPart.install()` to install the webpart.
+#### Edit an Item
+Clicking the `Edit Icon` will display the edit form
 
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/wp-install.png|alt=install webpart]]
-
-Access the `Site Pages` library, and create a new webpart page. Edit the page and add the `VueJS Demo App` webpart in the `Apps (Custom)` group to the page.
-
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/wp-add.png|alt=add webpart]]
-
-Save the page to view the app.
-
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/wp.png|alt=webpart]]
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/editItem.png|alt=edit item]]
 
 ### Uninstall the Solution
 To uninstall the solution, run the following commands in the console browser:
 
-1. `VueJSDemo.Configuration.CoreLib.uninstall()`
-2. `VueJSDemo.Configuration.List.uninstall()`
-3. `VueJSDemo.Configuration.RibbonLink.uninstall()`
-4. `VueJSDemo.Configuration.WebPart.uninstall()`
-
-[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/uninstall.png|alt=uninstall]]
+`VueJSDemo.Configuration.uninstall()`
