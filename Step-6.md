@@ -146,6 +146,41 @@ const router = new VueRouter({
 export default router;
 ```
 
+#### Main Source (./src/index.ts)
+
+Now that the router has been defined, we need to reference it. Simply import it, and add it to the Vue initialization.
+
+```ts
+import Vue from "vue";
+import App from "./app.vue";
+import router from "./router";
+
+// Render the app
+new Vue({
+    router,
+    el: "#sp-dashboard-vue",
+    render: h => h(App)
+});
+```
+
+#### App Template (./src/app.vue)
+
+The app template will need to be updated to render the router views.
+
+```vue
+<template>
+  <div class="bs">
+    <router-view></router-view>
+  </div>
+</template>
+
+<script>
+export default {};
+</script>
+```
+
+#### Dev Server
+
 [[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/blankApp.png|alt=blank app]]
 
 ### [[Next Step|Step 7]]

@@ -61,6 +61,8 @@ export default {}
 </script>
 ```
 
+The `bs` class is required for any `Bootstrap` css class references. The `gd-sprest-bs` library will only affect elements under the `bs` class reference.
+
 ### Dev Server
 
 #### Reference TypeScript
