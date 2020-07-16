@@ -2,7 +2,7 @@
 
 # SharePoint Assets
 
-### Content Editor Reference File
+### Content Editor Reference File (assets/index.html)
 
 We will be using the SharePoint Content Editor webpart to display the solution. Below is the index.html file that will be referenced.
 

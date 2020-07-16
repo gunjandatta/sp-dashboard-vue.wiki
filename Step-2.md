@@ -6,9 +6,10 @@ We will go over the configuration files, which will be used to compile and bundl
 
 ## Update the Project Configuration
 
-We will update the project's configuration (package.json) file, which was created in the previous step. Find the "scripts" property and define the build and prod commands, to execute webpack to bundle the solution. The build command will bundle the raw JS, so we can debug the code. The prod command will minify the output.
+We will update the project's configuration (package.json) file, which was created in the previous step. First, we will update the "main" entry point. This file will be created in a future step. Next, find the "scripts" property and define the build and prod commands, to execute webpack to bundle the solution. The build command will bundle the raw JS, so we can debug the code. The prod command will minify the output.
 
 ```
+"main": "src/index.ts",
 "scripts": {
   "all": "npm run build && npm run prod",
   "build": "webpack --mode=development",

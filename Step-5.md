@@ -11,12 +11,12 @@ The webpack-dev-server will load this file by default. We will create an element
 <html>
 
 <head>
-    <title>VueJS Demo Application</title>
+    <title>VueJS Dashboard</title>
 </head>
 
 <body>
-    <div id="app"></div>
-    <script src="dist/app.js"></script>
+    <div id="sp-dashboard-vue"></div>
+    <script src="dist/sp-dashboard-vue.js"></script>
 </body>
 
 </html>
@@ -41,7 +41,7 @@ import App from "./app.vue";
 
 // Render the app
 new Vue({
-    el: "#app",
+    el: "#sp-dashboard-vue",
     render: h => h(App)
 });
 ```
@@ -52,9 +52,7 @@ The app template will display basic elements for now. We will update it in the n
 ```vue
 <template>
     <div class="bs">
-        <header>Header</header>
-        <div ref="main">Main</div>
-        <footer>Footer</footer>
+        <h1>Hello Dev</h1>
     </div>
 </template>
 
@@ -63,7 +61,14 @@ export default {}
 </script>
 ```
 
-### Run Dev Server
+### Dev Server
+
+#### Reference TypeScript
+
+Before we can compile the solution, we must run `npm link typescript` to reference the version of TypeScript installed w/ NodeJS.
+
+#### Run Dev Server
+
 Run the `npm run serve` command to start the dev server. A browser should open up and load the default page, displaying the header/main/footer text.
 
 [[https://github.com/gunjandatta/sp-dashboard-vue/blob/master/images/devServer.png|alt=dev server]]
