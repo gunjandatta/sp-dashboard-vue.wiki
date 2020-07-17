@@ -2,9 +2,7 @@
 
 # Store (./src/store.ts)
 
-### Overview
-
-#### Imports & Initialization
+### Imports & Initialization
 
 ```ts
 import Vue from "vue";
@@ -27,7 +25,7 @@ interface IItem {
 }
 ```
 
-#### State & Methods
+### State & Methods
 
 - State
     - displayFormUrl _The display form url_
