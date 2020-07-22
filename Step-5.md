@@ -48,7 +48,7 @@ window[Strings.GlobalVariable] = {
 
 // Render the app
 new Vue({
-    el: "#sp-dashboard-vue",
+    el: "#" + Strings.AppElementId,
     render: h => h(App)
 });
 ```
