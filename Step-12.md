@@ -45,8 +45,13 @@ After saving the item, the dashboard will be displayed with the new item that wa
 
 _If the form doesn't redirect, click the button to go back to the dashboard. This was done for dev purposes, and should not be used in production._
 
-#### Edit an Item
-Clicking the `Edit Icon` will display the edit form
+#### View/Edit an Item
+
+Clicking the `Edit Icon` will display the view form
+
+[[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/viewItem.png|alt=view item]]
+
+Clicking the `Edit` button will display the edit form
 
 [[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/editItem.png|alt=edit item]]
 
