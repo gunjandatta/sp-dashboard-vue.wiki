@@ -35,15 +35,13 @@ Refreshing the page will display a blank table
 
 #### Create an Item
 
-Click the "New Item" button to display the "Item View"
+Click the "New Item" button to display the create view
 
 [[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/createItem.png|alt=create item]]
 
 After saving the item, the dashboard will be displayed with the new item that was created
 
 [[https://github.com/gunjandatta/sp-dashboard-vue/wiki/images/dashboard.png|alt=dashboard]]
-
-_If the form doesn't redirect, click the button to go back to the dashboard. This was done for dev purposes, and should not be used in production._
 
 #### View/Edit an Item
 
