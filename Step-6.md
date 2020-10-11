@@ -139,6 +139,10 @@ export default {};
 
 ### Router (./src/router.ts)
 
+- Export a constant "Views" that can be referenced from the other components to change views
+- Initialize the router
+- Create a mapping for each view to a component.
+
 ```ts
 import Vue from "vue";
 import VueRouter from "vue-router";
