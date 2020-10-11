@@ -38,10 +38,17 @@ The main entry point of the application. We will render a basic vue template, to
 ```ts
 import Vue from "vue";
 import App from "./app.vue";
+import { Configuration } from "./cfg";
+import Strings from "./strings";
+
+// Create the global variable for this solution
+window[Strings.GlobalVariable] = {
+    Configuration
+}
 
 // Render the app
 new Vue({
-    el: "#sp-dashboard-vue",
+    el: "#" + Strings.AppElementId,
     render: h => h(App)
 });
 ```

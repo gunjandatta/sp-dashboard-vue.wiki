@@ -26,6 +26,17 @@ new Vue({
 });
 ```
 
+### Update Styling (./src/app.vue)
+
+Import the bootstrap styling for datatables.net.
+
+```vue
+<style scoped>
+/** Datatables Bootstrap Plugin */
+@import "datatables.net-bs4";
+</style>
+```
+
 ### Template (./src/components/table.vue)
 
 - No Data
