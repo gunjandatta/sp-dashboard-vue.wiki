@@ -22,7 +22,7 @@
 - Search Box
   - We will use the change and search events to update the search text in the store.
 - Items
-  - New Item - Will redirect to the item view
+  - "New Item" link will redirect to the create view
   - The rest are dummy links for this example
   - The help menu will have a code example for display a form in a modal dialog
 
@@ -54,7 +54,7 @@ export default Vue.extend({
                     text: "New Item",
                     onClick: () => {
                         // Show the new form
-                        Views.Item(0);
+                        Views.CreateItem();
                     }
                 },
                 {

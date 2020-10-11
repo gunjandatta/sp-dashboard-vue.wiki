@@ -2,89 +2,180 @@
 
 # Item Form
 
-This code example will use an iframe element to display the list form. This should just use a modal dialog, but this was done to utilize the vue-router plugin. I **do not** recommend to do this in a production application. This is just for dev purposes.
-
-- Button
-  - A button will be used to go back to the home page
-- Progress Bar
-  - A progress bar will be displayed, until the form urls are loaded
-  - The dev environment will only display a progress bar
-- IFrame
-  - An `onload` event will be used to detect the "cancel" and "save" buttons being clicked, and redirect the user back to the dashboard
-
 ### Template (./src/components/itemForm.vue)
+
+- Progress Bar
+  - Rendered if the list form information hasn't been loaded
+- Forms
+  - Renders the display form if the readOnly property is true
+  - Renders the edit form if the readOnly property is false
+- Buttons
+  - A back button will go back to the dashboard
+  - A cancel button will go back to the view item form
+  - An edit button will be rendered if we are viewing an item
+  - A save button will be rendered if we are editing an item
 
 ```vue
 <template>
   <div>
-    <Button :iconType="iconType" :type="btnType" :onClick="goBack" />
     <Progress
-      v-if="formUrl == null"
+      v-if="formInfo == null"
       :min="0"
       :max="100"
       :size="100"
-      :is-animated="true"
-      :is-striped="true"
+      :isAnimated="true"
+      :isStriped="true"
     />
-    <iframe ref="form" v-if="formUrl != null" :src="formUrl" width="500px" height="800px"></iframe>
+    <div v-if="formInfo != null" class="card">
+      <div class="card-title"></div>
+      <div class="card-body">
+        <Alert
+          v-if="errorMessage != null"
+          :type="alertType"
+          :header="errorMessage"
+        />
+        <ListDisplayForm v-if="readOnly" :info="formInfo" rowClassName="mb-3" />
+        <ListEditForm
+          v-if="!readOnly"
+          :info="formInfo"
+          :assignTo="setForm"
+          rowClassName="mb-3"
+        />
+      </div>
+      <div
+        class="btn-group justify-content-between"
+        role="group"
+        aria-label="Form Buttons"
+      >
+        <Button
+          :type="btnTypeCancel"
+          :text="btnTextCancel"
+          :onClick="btnClickCancel"
+        />
+        <Button
+          v-if="readOnly"
+          :type="btnTypeEdit"
+          text="Edit"
+          :onClick="btnClickEdit"
+        />
+        <Button
+          v-if="!readOnly"
+          :type="btnTypeSave"
+          :text="btnTextSave"
+          :onClick="btnClickSave"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
-<script>
-import { Components, IconTypes } from "gd-sprest-bs";
-import { Button, Progress } from "gd-sprest-bs-vue";
+<script src="./itemForm.ts"></script>
+```
+
+- props
+  - A custom readOnly property will be used to determine the mode of the form
+- data
+  - The alert type will reference an enumerator
+  - The cancel button text will be determined by the readOnly property
+  - The save button text will be determined by the readOnly property
+  - The button types will be determined by the readOnly property
+- methods
+  - The cancel button click event will go back to the view item form or dashboard
+  - The edit button click event will make the form editable
+  - The save button click event will save the item information
+  - The setForm method will save a reference of the form object
+- mounted
+  - The form information object will be loaded the first time the form is loaded
+
+```ts
+import { Components, Helper } from "gd-sprest-bs";
+import { Alert, Button, ListDisplayForm, ListEditForm, Progress } from "gd-sprest-bs-vue";
 import { Views } from "../router";
+import Strings from "../strings";
 export default {
-  components: { Button, Progress },
-  data() {
-    return {
-      iconType: IconTypes.ArrowBarLeft,
-      btnType: Components.ButtonTypes.Secondary
-    };
-  },
-  computed: {
-    formUrl() {
-      // See if are loading an existing item
-      if (this.$route.params.id > 0) {
-        return this.$store.state.editFormUrl
-          ? this.$store.state.editFormUrl + "?ID=" + this.$route.params.id
-          : null;
-      }
-      // Else, this is a new item
-      else {
-        return this.$store.state.newFormUrl
-          ? this.$store.state.newFormUrl
-          : null;
-      }
-    }
-  },
-  methods: {
-    goBack() {
-      Views.Home();
-    }
-  },
-  mounted() {
-    // See if the form urls are loaded
-    if (this.formUrl == null) {
-      // Load the form urls
-      this.$store.dispatch("loadFormUrls");
-    } else {
-      // Set a unload event to redirect back to the dashboard
-      this.$refs.form.addEventListener("load", () => {
-        // See if the url has changed
-        if (
-          !this.$refs.form.contentWindow.document.location.href.endsWith(
-            this.formUrl
-          )
-        ) {
-          // Go back home
-          Views.Home();
+    components: { Alert, Button, ListDisplayForm, ListEditForm, Progress },
+    props: {
+        readOnly: Boolean
+    },
+    data() {
+        return {
+            alertType: Components.AlertTypes.Danger,
+            btnTextCancel: this.readOnly ? "Back" : "Cancel",
+            btnTextSave: this.formInfo && this.formInfo.item ? "Update" : "Save",
+            btnTypeCancel: Components.ButtonTypes.OutlineDanger,
+            btnTypeEdit: Components.ButtonTypes.OutlinePrimary,
+            btnTypeSave: Components.ButtonTypes.OutlineSuccess,
+            errorMessage: null,
+            form: null,
+            formInfo: null
         }
-      });
+    },
+    methods: {
+        btnClickCancel() {
+            // See if this is an existing item that is being edited
+            if (!this.readOnly && this.$route.params.id > 0) {
+                // View the item
+                Views.ViewItem(this.$route.params.id);
+            } else {
+                // Go back to the main dashboard
+                Views.Home();
+            }
+        },
+        btnClickEdit() {
+            // Edit the item
+            Views.EditItem(this.$route.params.id);
+        },
+        btnClickSave() {
+            let form = this.form as Components.IListFormEdit;
+
+            // Ensure the form is valid
+            if (form.isValid()) {
+                // Display a loading message
+                Helper.SP.ModalDialog.showWaitScreenWithNoClose("Saving the Item").then(dlg => {
+                    // Save the item
+                    form.save().then(
+                        // Success
+                        item => {
+                            // Close the dialog
+                            dlg.close();
+
+                            // View the item
+                            Views.ViewItem(item.Id);
+                        },
+                        // Error
+                        () => {
+                            // Set the error message
+                            this.errorMessage = "Error saving the item. Refresh the page and try again.";
+
+                            // Close the dialog
+                            dlg.close();
+                        }
+                    );
+                });
+            } else {
+                // Set the error message
+                this.errorMessage = "The form is not valid. Please review the entries.";
+            }
+        },
+        setForm(form) {
+            // Save a reference to the form
+            this.form = form;
+        }
+    },
+    mounted() {
+        // See if the form information hasn't been loaded
+        if (this.formInfo == null) {
+            // Load the form information
+            Helper.ListForm.create({
+                listName: Strings.Lists.Main,
+                itemId: this.$route.params.id
+            }).then(info => {
+                // Update the form information
+                this.formInfo = info;
+            });
+        }
     }
-  }
-};
-</script>
+}
 ```
 
 ### Dev Server
