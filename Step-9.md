@@ -8,13 +8,7 @@
 <template>
   <div class="card">
     <div class="card-body">
-      <CheckboxGroup
-        :isInline="true"
-        :items="items"
-        :type="checkboxType"
-        :onChange="onChange"
-        :value="filterText"
-      />
+      <CheckboxGroup v-bind="cbProps" />
     </div>
   </div>
 </template>
@@ -40,21 +34,23 @@ export default Vue.extend({
     },
     data() {
         return {
-            checkboxType: Components.CheckboxGroupTypes.Switch,
-            items: [
-                { label: "Draft" },
-                { label: "Submitted" },
-                { label: "Rejected" },
-                { label: "Pending Approval" },
-                { label: "Approved" },
-                { label: "Archived" }
-            ]
-        }
-    },
-    methods: {
-        onChange(item: Components.ICheckboxGroupItem) {
-            // Update the filter text
-            this.$store.commit("setFilter", item ? item.label : "");
+            cbProps: {
+                isInline: true,
+                items: [
+                    { label: "Draft" },
+                    { label: "Submitted" },
+                    { label: "Rejected" },
+                    { label: "Pending Approval" },
+                    { label: "Approved" },
+                    { label: "Archived" }
+                ],
+                onChange: (item: Components.ICheckboxGroupItem) => {
+                    // Update the filter text
+                    this.$store.commit("setFilter", item ? item.label : "");
+                },
+                type: Components.CheckboxGroupTypes.Switch,
+                value: "filterText"
+            } as Components.ICheckboxGroupProps
         }
     }
 });
