@@ -14,7 +14,7 @@ We will update the project's configuration (package.json) file, which was create
   "all": "npm run build && npm run prod",
   "build": "webpack --mode=development",
   "prod": "webpack --mode=production",
-  "serve": "webpack-dev-server"
+  "serve": "webpack serve"
 }
 ```
 
