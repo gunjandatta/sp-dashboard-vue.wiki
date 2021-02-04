@@ -76,6 +76,10 @@ The `bs` class is required for any `Bootstrap` css class references. The `gd-spr
 
 Before we can compile the solution, we must run `npm link typescript` to reference the version of TypeScript installed w/ NodeJS.
 
+#### Build the Solution
+
+Run `npm run build` to compile the code.
+
 #### Run Dev Server
 
 Run the `npm run serve` command to start the dev server. A browser should open up and load the default page, displaying the header/main/footer text.
