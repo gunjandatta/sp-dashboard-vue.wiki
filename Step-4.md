@@ -25,7 +25,7 @@ Any static values will be stored here. This will allow for simpler reuse of the 
  * Global Constants
  */
 export default {
-    AppElementId: "sp-dashboard",
+    AppElementId: "sp-dashboard-vue",
     GlobalVariable: "SPDashboard",
     Lists: {
         Main: "Dashboard"

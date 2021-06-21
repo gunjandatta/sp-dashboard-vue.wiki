@@ -54,6 +54,9 @@
   - The edit button click event will make the form editable
   - The save button click event will save the item information
   - The setForm method will save a reference of the form object
+- components
+  - The edit form properties
+  - The display form properties
 - mounted
   - The form information object will be loaded the first time the form is loaded
 
@@ -131,15 +134,6 @@ export default {
                     }
                 }
             } as Components.IButtonProps,
-            displayFormProps: {
-                info: this.formInfo,
-                rowClassName: "mb-3"
-            } as Components.IListFormDisplayProps,
-            editFormProps: {
-                assignTo: form => { this.form = form; },
-                info: this.formInfo,
-                rowClassName: "mb-3"
-            } as Components.IListFormEditProps,
             progressProps: {
                 min: 0,
                 max: 100,
@@ -150,6 +144,21 @@ export default {
             errorMessage: null,
             form: null,
             formInfo: null
+        }
+    },
+    computed: {
+        displayFormProps() {
+            return {
+                info: this.formInfo,
+                rowClassName: "mb-3"
+            } as Components.IListFormDisplayProps;
+        },
+        editFormProps() {
+            return {
+                assignTo: form => { this.form = form; },
+                info: this.formInfo,
+                rowClassName: "mb-3"
+            } as Components.IListFormEditProps;
         }
     },
     mounted() {
